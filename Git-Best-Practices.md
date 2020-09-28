@@ -32,7 +32,7 @@ Git lets you pick from a lot of different workflows: long-running branches, topi
 It’s crucial always to keep your branch rebase with the latest code. Writing new code upon obsolete one is useless. It is as meaningless as fixing a bug that may already be fixed. You should rebase your working branch frequently to prevent bugs, rework, and the tedious job of resolving conflicts with the upstream branch. 
 
 ## Delete old local branches
-Check all your old local branches right now: git branch. If you’re like me, you might have over 10 stale branches that have either been merged into master already or are just sitting around taking up space. Time to delete this baggage. But only if you’re absolutely sure you don’t need them anymore. Use `git branch -d` to delete a particular branch.
+Check all your old local branches right now: `git branch`. If you’re like me, you might have over 10 stale branches that have either been merged into master already or are just sitting around taking up space. Time to delete this baggage. But only if you’re absolutely sure you don’t need them anymore. Use `git branch -d` to delete a particular branch.
 
 ## Don’t leave Pull requests out for too long
 An open “pull” request can create conflicts sooner or later. Don’t leave them unattended for more than 2 days. Always review the code and if it is ok to deploy, merge the pull request. This will not only fasten the shipping process but also avoid code conflicts.
