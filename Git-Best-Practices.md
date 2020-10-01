@@ -12,6 +12,8 @@ You should only commit code when it’s completed. This doesn’t mean you have 
 
 `git stash` temporarily shelves (or stashes) changes you've made to your working copy so you can work on something else, and then come back and re-apply them later on. Stashing is handy if you need to quickly switch context and work on something else, but you're mid-way through a code change and aren't quite ready to commit.
 
+> Check [stash section](https://github.com/RealEskalate/TrackSym/wiki/Git-Best-Practices/#squash-your-commits) for more. 
+
 ## Test Before You Commit
 Resist the temptation to commit something that you “think” is completed. Test it thoroughly to make sure it really is completed and has no side effects (as far as one can tell). While committing half-baked things in your local repository only requires you to forgive yourself, having your code tested is even more important when it comes to pushing/sharing your code with others.
 
@@ -20,16 +22,57 @@ Always provide clear and understandable information in your commit message. Star
 
 ![Terrible Commit Messages](https://imgs.xkcd.com/comics/git_commit.png )
 
+> One line commit message
+
+```
+git '[Api] + Adding symptom-count endpoint'
+```
+
+> Multiple line commit message
+
+```
+git '[Api] + Adding symptom-count endpoint'
+
+'Used to list all districts based on the number of symptomatic users.'
+```
+
 ## Use Branches
 Branching is one of Git’s most powerful features – and this is not by accident: quick and easy branching was a central requirement from day one. Branches are the perfect tool to help you avoid mixing up different lines of development. You should use branches extensively in your development workflows: for new features, bug fixes, experiments, ideas…
 
 Git Branching lets you create and manage an organized workflow within your repo. Team members can be assigned various Git branches allowing them to work concurrently but in an isolated manner. Always give a purpose and a meaningful name to your git branch so others know what exactly you are working on. Git has made it simple to compare code between two branches, which can ignite healthy discussions, improve codebase quality, and spread the knowledge among developers. This easily paves the way for code reviews and insights into the code that the developer might gain from.
+
+> Best practice to create a branch is to start with the contributor first name followed by a dote and then adding the feature name which is being implemented.
+
+```
+git checkout -b Khalid.symptom-endpoint
+```
+
 
 ## Agree on a Workflow
 Git lets you pick from a lot of different workflows: long-running branches, topic branches, merge or rebase, git-flow… Which one you choose depends on a couple of factors: your project, your overall development and deployment workflows and (maybe most importantly) on your and your teammates’ personal preferences. However you choose to work, just make sure to agree on a common workflow that everyone follows.
 
 ## Rebase your working branch frequently.
 It’s crucial always to keep your branch rebase with the latest code. Writing new code upon obsolete one is useless. It is as meaningless as fixing a bug that may already be fixed. You should rebase your working branch frequently to prevent bugs, rework, and the tedious job of resolving conflicts with the upstream branch. 
+
+```
+git checkout Khalid.symptom-endpoint
+git rebase -i master
+```
+
+> Change all commits which says pick to squash except for the first one(on the top).
+> Hit CTL + S and CTL +X
+> Write the best commit message for the future (using the above steps) and remove the rest.
+
+```
+git checkout master
+git rebase -i Khalid.symptom-endpoint
+```
+
+> Hit CTL+X
+
+```
+git push master
+```
 
 ## Delete old local branches
 Check all your old local branches right now: `git branch`. If you’re like me, you might have over 10 stale branches that have either been merged into master already or are just sitting around taking up space. Time to delete this baggage. But only if you’re absolutely sure you don’t need them anymore. Use `git branch -d` to delete a particular branch.
@@ -39,6 +82,29 @@ An open “pull” request can create conflicts sooner or later. Don’t leave t
 
 ## Squash your commits
 Having lesser commits in your history makes it easier to monitor and track where you went wrong. If you want to keep a clean commit history, this one’s for you. Squash and merge all your commits into one when the pull request is merged.
+
+> When your local changes do conflict with the changes in the upstream and you want to check the changes on the upstream.
+```
+git stash save “working on add function… will get back!”
+```
+
+> Now the current changes are stash and you can confirm there is no change with the master by typing ‘git diff’
+
+```
+git pull
+```
+
+> Pull or see the changes.
+```
+git stash list
+```
+
+> It lists changes that have been stashed so far.
+> It lists their ID and stash messages.
+```
+git stash apply stash@{ID}
+```
+> Where the ID is the identification number given to the stash. This will apply the changes.
 
 ## Version Control is not a Backup System
 Having your files backed up on a remote server is a nice side effect of having a version control system. But you should not use your VCS like it was a backup system. When doing version control, you should pay attention to committing semantically – you shouldn’t just cram in files.
